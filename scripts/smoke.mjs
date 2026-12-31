@@ -120,6 +120,9 @@ async function answers(base) {
     const right = lost.status === 404 && lost.headers.get('cache-control') === 'no-store';
     report(right && (await lost.text()).includes('/it/'), `/${path} is a 404 nobody keeps`);
   }
+  const short = await get('play');
+  const target = new URL(short.headers.get('location') ?? '', base).pathname;
+  report(short.status === 301 && target === '/play/', '/play leads to /play/');
   const post = await fetch(new URL('api/stats', base), { method: 'POST', body: '{}' });
   report(post.status === 403, 'statistics from elsewhere are refused');
 }

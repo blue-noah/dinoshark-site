@@ -62,5 +62,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: '4.173.1'
+          wranglerVersion: '4.177.0'
           command: deploy --message ${{ github.sha }}
