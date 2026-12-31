@@ -4,3 +4,6 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
+# miniflare, inside wrangler, pins a version of ws with known holes.
+overrides:
+  ws: ^8.23.4
