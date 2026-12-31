@@ -1,0 +1,20 @@
+<body data-page="{{name}}">
+  {{> bar}}
+  <main id="content" class="plain">
+    <div class="words">
+      <h1>{{heading}}</h1>
+      <p class="words__lead">{{lead}}</p>
+    </div>
+    <div class="panel sheet">
+      <h2>{{counted.title}}</h2>
+      <dl>{{#each counted.list}}<div><dt>{{name}}</dt><dd>{{text}}</dd></div>{{/each}}</dl>
+      <h2>{{never.title}}</h2>
+      <p>{{never.text}}</p>
+      <h2>{{no.title}}</h2>
+      <p>{{no.text}}</p>
+      <h2>{{where.title}}</h2>
+      <p>{{where.text}}</p>
+    </div>
+  </main>
+  {{> foot}}
+</body>

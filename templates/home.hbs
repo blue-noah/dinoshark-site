@@ -1,0 +1,114 @@
+<body data-page="{{name}}">
+  <a class="skip" href="#content">{{skip}}</a>
+  <header class="panel scene">
+    <div class="scene__art" aria-hidden="true">
+      <img class="a rays" src="/img/title/rays.svg" alt="" />
+      <img class="a hills" src="/img/title/hills.svg" alt="" />
+      <img class="a cloud cloud--left" src="/img/title/big-cloud.svg" alt="" />
+      <img class="a cloud cloud--right" src="/img/title/big-cloud.svg" alt="" />
+      <img class="a sea" src="/img/title/sea.svg" alt="" />
+      <img class="a boat" src="/img/title/boat.svg" alt="" />
+      <img class="a waves" src="/img/title/waves.svg" alt="" />
+      <img class="a rainbow" src="/img/title/rainbow.svg" alt="" />
+      <img class="a puff puff--left" src="/img/title/logo-cloud.svg" alt="" />
+      <img class="a puff puff--right" src="/img/title/logo-cloud.svg" alt="" />
+      <img class="a ground" src="/img/title/ground.svg" alt="" />
+      <img class="a dino" src="/img/dinoshark.svg" alt="" />
+      <img class="a palm palm--left" src="/img/title/palm.svg" alt="" />
+      <img class="a palm palm--right" src="/img/title/palm.svg" alt="" />
+      <img class="a fern fern--left" src="/img/title/fern.svg" alt="" />
+      <img class="a fern fern--right" src="/img/title/fern.svg" alt="" />
+    </div>
+    <h1><img src="/img/logo.svg" width="864" height="212" alt="Dinoshark" /></h1>
+    <a class="start" href="{{links.play}}">{{play}}</a>
+    <a class="lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}">{{other.label}}</a>
+  </header>
+
+  <main id="content">
+    <div class="lead">
+      <p class="lead__big">{{lead}}</p>
+      <p>{{leadNote}}</p>
+    </div>
+
+    <section class="rainbow-food" aria-labelledby="rainbow">
+      <div class="words">
+        <h2 id="rainbow">{{rainbow.title}}</h2>
+        <p>{{rainbow.text}}</p>
+      </div>
+      <div class="panel bands">
+        {{#each foods}}
+        <button class="food food--{{colour}}" type="button" data-colour="{{colour}}" aria-label="{{name}}"><img src="/img/food/{{id}}.svg" width="96" height="96" alt="" loading="lazy" /></button>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="places" aria-labelledby="lose">
+      <figure class="panel place place--beach">
+        <img src="/img/beach-1480.avif" srcset="/img/beach-800.avif 800w, /img/beach-1480.avif 1480w" sizes="(width < 56rem) 96vw, 64vw" width="1480" height="805" alt="{{places.beach.alt}}" loading="lazy" />
+        <figcaption>{{places.beach.name}}</figcaption>
+      </figure>
+      <div class="panel words words--gold">
+        <h2 id="lose">{{lose.title}}</h2>
+        <p>{{lose.text}}</p>
+      </div>
+      <figure class="panel place place--wood">
+        <img src="/img/wood-1480.avif" srcset="/img/wood-800.avif 800w, /img/wood-1480.avif 1480w" sizes="(width < 56rem) 96vw, 49vw" width="1480" height="805" alt="{{places.wood.alt}}" loading="lazy" />
+        <figcaption>{{places.wood.name}}</figcaption>
+      </figure>
+      <figure class="panel place place--snow">
+        <img src="/img/snow-1480.avif" srcset="/img/snow-800.avif 800w, /img/snow-1480.avif 1480w" sizes="(width < 56rem) 96vw, 49vw" width="1480" height="805" alt="{{places.snow.alt}}" loading="lazy" />
+        <figcaption>{{places.snow.name}}</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel saved" aria-labelledby="saved">
+      <div class="words">
+        <h2 id="saved">{{saved.title}}</h2>
+        <p>{{saved.text}}</p>
+      </div>
+      <div class="critters">
+        {{#each critters}}
+        <button class="critter" type="button" data-critter="{{id}}" aria-pressed="false" aria-label="{{name}}">
+          <img class="critter__bad" src="/img/critters/{{id}}-demon.svg" width="192" height="160" alt="" loading="lazy" />
+          <img class="critter__nice" src="/img/critters/{{id}}.svg" width="192" height="160" alt="" loading="lazy" />
+        </button>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="grown">
+      <div class="panel words words--green">
+        <h2>{{parents.title}}</h2>
+        <dl>
+          {{#each parents.facts}}
+          <div><dt>{{name}}</dt><dd>{{text}}</dd></div>
+          {{/each}}
+        </dl>
+        <p><a href="{{paths.privacy}}">{{parents.privacy}}</a></p>
+      </div>
+      <div class="panel words words--sea">
+        <h2>{{where.title}}</h2>
+        <dl>
+          {{#each where.list}}
+          <div><dt>{{name}}</dt><dd>{{text}}</dd></div>
+          {{/each}}
+        </dl>
+        <a class="amiga-link" href="{{paths.amiga}}">
+          <img src="/img/amiga-1.png" width="320" height="256" alt="" loading="lazy" />
+          <span>{{where.amiga}}</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel night" aria-labelledby="night">
+      <button class="moon" type="button" data-lullaby aria-label="{{night.moon}}"><img src="/img/moon.svg" width="128" height="128" alt="" /></button>
+      <div class="words">
+        <h2 id="night">{{night.title}}</h2>
+        <p>{{night.text}}</p>
+        <p><a class="start start--still" href="{{links.play}}">{{play}}</a></p>
+      </div>
+      <img class="night__dino" src="/img/dino-sleep-782.avif" srcset="/img/dino-sleep-460.avif 460w, /img/dino-sleep-782.avif 782w" sizes="clamp(14rem, 30vw, 28rem)" width="782" height="790" alt="" loading="lazy" />
+    </section>
+  </main>
+  {{> foot}}
+</body>

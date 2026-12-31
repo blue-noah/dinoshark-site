@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: no-cache
+# The build replaces INLINE_SCRIPTS with the hashes of what the pages carry inline.
+  Content-Security-Policy: default-src 'none'; script-src 'self' INLINE_SCRIPTS; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+# These carry a hash of their content in the name.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

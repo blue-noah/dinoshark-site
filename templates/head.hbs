@@ -1,0 +1,43 @@
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="{{site}}{{path}}" />
+  <link rel="alternate" hreflang="{{lang}}" href="{{site}}{{path}}" />
+  <link rel="alternate" hreflang="{{other.lang}}" href="{{site}}{{other.path}}" />
+  <link rel="alternate" hreflang="x-default" href="{{site}}{{defaultPath}}" />
+  <meta name="theme-color" content="#302b58" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dinoshark" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:url" content="{{site}}{{path}}" />
+  <meta property="og:locale" content="{{locale}}" />
+  <meta property="og:image" content="{{site}}/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- First visit to an English page with an Italian browser: go to the Italian one. The language
+       switch stores the choice, which wins from then on. The Italian pages never send anyone away:
+       search engines browse in English and have to be able to read them. -->
+  <script>
+    try {
+      const lang = localStorage.getItem('lang') ?? navigator.language;
+      const italian = document.querySelector('link[hreflang=it]');
+      if (document.documentElement.lang === 'en' && /^it\b/i.test(lang)) location.replace(new URL(italian.href).pathname + location.hash);
+    } catch {}
+    addEventListener('click', ({ target }) => {
+      const link = target.closest('.lang');
+      try {
+        if (link) localStorage.setItem('lang', link.lang);
+      } catch {}
+    });
+  </script>
+  <link rel="preload" href="/fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/text-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script type="module" src="/js/site.js"></script>
+</head>
