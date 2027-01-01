@@ -7,7 +7,8 @@ const RULES = {
   v: (value) => value === 1,
   page: (value) => ['home', 'amiga', 'privacy'].includes(value),
   lang: (value) => ['en', 'it'].includes(value),
-  play: (value) => typeof value === 'boolean'
+  play: (value) => typeof value === 'boolean',
+  more: (value) => typeof value === 'boolean'
 };
 
 /** The note in `text`, or null unless it has exactly the expected fields with allowed values. */
@@ -42,7 +43,7 @@ export async function onStats(request, env) {
   env.STATS.writeDataPoint({
     indexes: ['site'],
     blobs: [note.page, note.lang],
-    doubles: [Number(note.play), note.v]
+    doubles: [Number(note.play), note.v, Number(note.more)]
   });
   return answer(204);
 }
