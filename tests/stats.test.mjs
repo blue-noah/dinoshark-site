@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createVisit, silent } from '../js/stats.js';
 import { onStats, validate } from '../worker/stats.js';
 
-const note = { v: 1, page: 'home', lang: 'en', play: false };
+const note = { v: 1, page: 'home', lang: 'en', play: false, more: false };
 
 test('a visit is told once, with whether Play was pressed', () => {
   const sent = [];
@@ -11,7 +11,19 @@ test('a visit is told once, with whether Play was pressed', () => {
   visit.play();
   visit.leave();
   visit.leave();
-  assert.deepEqual(sent, [{ v: 1, page: 'home', lang: 'it', play: true }]);
+  assert.deepEqual(sent, [{ v: 1, page: 'home', lang: 'it', play: true, more: false }]);
+});
+
+test('Play pressed after coming back is told too, without a second visit', () => {
+  const sent = [];
+  const visit = createVisit({ page: 'home', lang: 'en', send: (n) => sent.push(n) });
+  visit.leave();
+  visit.leave();
+  visit.play();
+  visit.leave();
+  visit.play();
+  visit.leave();
+  assert.deepEqual(sent, [note, { ...note, play: true, more: true }]);
 });
 
 test('what the page sends is what the Worker accepts', () => {
@@ -38,6 +50,7 @@ test('a note with anything missing, wrong or extra is refused', () => {
     JSON.stringify({ ...note, page: 'other' }),
     JSON.stringify({ ...note, lang: 'fr' }),
     JSON.stringify({ ...note, play: 1 }),
+    JSON.stringify({ ...note, more: 1 }),
     JSON.stringify({ ...note, name: 'x' })
   ]) {
     assert.equal(validate(bad), null, bad);
@@ -62,7 +75,7 @@ async function send(body, headers = {}, method = 'POST') {
 test('a good note is written, and only its fields', async () => {
   assert.deepEqual(await send(JSON.stringify({ ...note, play: true })), {
     status: 204,
-    written: [{ indexes: ['site'], blobs: ['home', 'en'], doubles: [1, 1] }]
+    written: [{ indexes: ['site'], blobs: ['home', 'en'], doubles: [1, 1, 0] }]
   });
 });
 

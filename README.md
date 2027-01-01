@@ -26,7 +26,7 @@ The site is the Worker `dinoshark-site` on `dinoshark.keepcalm.fun`, described i
 
 ## Statistics
 
-One note per visit: which page, in which language, whether Play was pressed. No cookies and no identifiers, and nothing at all with Do Not Track or Global Privacy Control on. The notes go to the Workers Analytics Engine dataset `dinoshark_site`.
+One note per visit: which page, in which language, whether Play was pressed. If Play is pressed after the page has been in the background, a second note says so, marked `more`: visits are the notes without it. No cookies and no identifiers, and nothing at all with Do Not Track or Global Privacy Control on. The notes go to the Workers Analytics Engine dataset `dinoshark_site`.
 
 ## License
 

@@ -1,5 +1,5 @@
-// The anonymous count: one note per visit, when the page closes or goes to the background. It says
-// which page, in which language, and whether Play was pressed. No cookie and no identifier.
+// The anonymous count: a note when the page closes or goes to the background. It says which
+// page, in which language, and whether Play was pressed. No cookie and no identifier.
 
 /** Who asks not to be followed sends nothing; nor does a browser driven by a program. */
 export const silent = (navigator) =>
@@ -7,18 +7,24 @@ export const silent = (navigator) =>
   navigator.globalPrivacyControl === true ||
   navigator.webdriver === true;
 
-/** One note at most: `leave` sends it the first time and then stays quiet. */
+/**
+ * The first `leave` always sends a note. A later one does only if Play was pressed in the meantime,
+ * with `more`, because the visit is already counted.
+ */
 export function createVisit({ page, lang, send }) {
-  let play = false;
-  let sent = false;
+  let played = false;
+  let told = false;
+  let counted = false;
   return {
     play() {
-      play = true;
+      played = true;
     },
     leave() {
-      if (sent) return;
-      sent = true;
-      send({ v: 1, page, lang, play });
+      const play = played && !told;
+      if (counted && !play) return;
+      send({ v: 1, page, lang, play, more: counted });
+      counted = true;
+      told = played;
     }
   };
 }
