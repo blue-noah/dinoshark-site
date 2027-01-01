@@ -2,10 +2,9 @@
 import { chromium, firefox, webkit } from 'playwright';
 import { withSite } from './serve.mjs';
 
-const PAGES = ['', 'amiga', 'amiga/play', 'msx', 'msx/play', 'privacy'].flatMap((path) => [
-  path,
-  `it/${path}`
-]);
+const PAGES = ['', 'amiga', 'amiga/play', 'msx', 'msx/play', 'privacy']
+  .flatMap((path) => [path, `it/${path}`])
+  .concat('ja/msx', 'ja/msx/play');
 let failed = false;
 // A check that never ends is a failure too.
 setTimeout(() => {
@@ -31,7 +30,7 @@ async function visit(type, base) {
   const lang = (page) => page.locator('html').getAttribute('lang');
 
   const look = async (path, width) => {
-    const page = await open(path, path.startsWith('it') ? 'it-IT' : 'en-GB', width);
+    const page = await open(path, { it: 'it-IT', ja: 'ja-JP' }[path.slice(0, 2)] ?? 'en-GB', width);
     const name = `/${path} at ${width}px`;
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     check(!wide, `${name}: nothing sticks out sideways`);
@@ -70,6 +69,10 @@ async function visit(type, base) {
   await italian.waitForURL(`${base}amiga`);
   await italian.reload();
   check((await lang(italian)) === 'en', 'choosing English is remembered');
+  const japanese = await open('msx', 'ja-JP');
+  await japanese.waitForURL('**/ja/msx');
+  check((await lang(japanese)) === 'ja', 'a Japanese browser goes to the MSX page in Japanese');
+  check((await lang(await open('', 'ja-JP'))) === 'en', 'and stays in English where there is none');
   // Search engines read the pages with an English browser.
   check((await lang(await open('it/', 'en-US'))) === 'it', 'an English browser can read /it/');
   check((await lang(await open('', 'fr-FR'))) === 'en', 'any other browser stays in English');
@@ -176,7 +179,10 @@ async function answers(base) {
     report(right && (await lost.text()).includes('/it/'), `/${path} is a 404 nobody keeps`);
   }
   const map = await (await get('sitemap.xml')).text();
-  report(map.includes('/it/msx<') && !map.includes('/play'), 'the site map has the right pages');
+  report(
+    map.includes('/ja/msx<') && map.includes('/it/msx<') && !map.includes('/play'),
+    'the site map has the right pages'
+  );
   for (const machine of ['amiga', 'msx']) {
     const play = await (await get(`${machine}/play`)).text();
     report(play.includes('content="noindex"'), `/${machine}/play is not for search engines`);

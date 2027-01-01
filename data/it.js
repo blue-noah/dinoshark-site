@@ -9,7 +9,7 @@ export const it = {
     'amiga-play': '/it/amiga/play',
     'msx-play': '/it/msx/play'
   },
-  other: { lang: 'en', label: 'English' },
+  label: 'Italiano',
   skip: 'Vai al contenuto',
   play: 'Gioca',
   foods: {

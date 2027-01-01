@@ -7,6 +7,7 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import handlebars from 'vite-plugin-handlebars';
 import { en } from './data/en.js';
 import { it } from './data/it.js';
+import { ja } from './data/ja.js';
 import { critters, foods, links, shots, site } from './data/shared.js';
 
 const root = import.meta.dirname;
@@ -75,8 +76,11 @@ const social = (name) => {
   return shots[machine] ? `og-${machine}.jpg` : 'og.jpg';
 };
 
-/** What a page's template sees: its words, the ones shared by its language, and its other half. */
-const context = (words, other, name) => ({
+/** The languages that have the page. */
+const speaking = (name) => [en, it, ja].filter(({ pages }) => pages[name]);
+
+/** What a page's template sees: its words, the ones shared by its language, and its translations. */
+const context = (words, name) => ({
   ...words,
   ...words.pages[name],
   name,
@@ -85,7 +89,9 @@ const context = (words, other, name) => ({
   og: social(name),
   structured: structured(words, name),
   path: words.paths[name],
-  other: { ...words.other, path: other.paths[name] },
+  others: speaking(name)
+    .filter((other) => other !== words)
+    .map(({ lang, label, paths }) => ({ lang, label, path: paths[name] })),
   defaultPath: en.paths[name],
   site,
   links,
@@ -106,8 +112,9 @@ const pages = {
   '/404.html': { ...en, italian: it.notFound }
 };
 for (const name of Object.keys(files)) {
-  pages[`/${files[name]}`] = context(en, it, name);
-  pages[`/it/${files[name]}`] = context(it, en, name);
+  for (const words of speaking(name)) {
+    pages[`/${words === en ? '' : `${words.lang}/`}${files[name]}`] = context(words, name);
+  }
 }
 
 const seoFiles = () => ({
@@ -115,13 +122,13 @@ const seoFiles = () => ({
   applyToEnvironment: ({ name }) => name === 'client',
   generateBundle() {
     const urls = names.flatMap((name) => {
-      const alternates = [en, it]
+      const alternates = speaking(name)
         .map(
           ({ lang, paths }) =>
             `<xhtml:link rel="alternate" hreflang="${lang}" href="${site}${paths[name]}"/>`
         )
         .join('');
-      return [en, it].map(
+      return speaking(name).map(
         ({ paths }) => `<url><loc>${site}${paths[name]}</loc>${alternates}</url>`
       );
     });

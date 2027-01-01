@@ -1,6 +1,6 @@
 # dinoshark-site
 
-The site around [Dinoshark](https://github.com/blue-noah/dinoshark-game), a platformer for five-year-olds: what it is, where to play it, the Amiga and MSX versions in the works, which play in free emulators, and what the statistics count. In English at `/` and in Italian at `/it/`. Static pages built with Vite, and a small Cloudflare Worker for the statistics and the 404s.
+The site around [Dinoshark](https://github.com/blue-noah/dinoshark-game), a platformer for five-year-olds: what it is, where to play it, the Amiga and MSX versions in the works, which play in free emulators, and what the statistics count. In English at `/` and in Italian at `/it/`; the MSX pages also in Japanese, at `/ja/msx`. Static pages built with Vite, and a small Cloudflare Worker for the statistics and the 404s.
 
 ```sh
 pnpm install
