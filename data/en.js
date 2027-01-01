@@ -51,7 +51,7 @@ export const en = {
       places: {
         beach: {
           name: 'The beach',
-          alt: 'The dinoshark on the beach, with palm trees, a pepper, a tomato, and a rainbow bridge over the pit.'
+          alt: 'The dinoshark on the beach, with palm trees, a tomato, a snail, a crab, and a rainbow bridge over the pit.'
         },
         wood: {
           name: 'The wood',

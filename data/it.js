@@ -51,7 +51,7 @@ export const it = {
       places: {
         beach: {
           name: 'La spiaggia',
-          alt: 'Il dinoshark sulla spiaggia, con le palme, un peperone, un pomodoro e un ponte arcobaleno sopra la buca.'
+          alt: 'Il dinoshark sulla spiaggia, con le palme, un pomodoro, una lumaca, un granchio e un ponte arcobaleno sopra la buca.'
         },
         wood: {
           name: 'Il bosco',
