@@ -1,14 +1,14 @@
-// Serves dist/ with the Worker it is published with, and hands the address to `run`.
-import { unstable_startWorker as startWorker } from 'wrangler';
+// Serves the built site with the Worker it is published with, and hands the address to `run`.
+import { preview } from 'vite';
 
 export async function withSite(run) {
-  const worker = await startWorker({
-    config: 'wrangler.toml',
-    dev: { server: { hostname: '127.0.0.1', port: 0 }, inspector: false, logLevel: 'error' }
+  const server = await preview({
+    logLevel: 'error',
+    preview: { host: '127.0.0.1', port: 0 }
   });
   try {
-    await run((await worker.url).href);
+    await run(server.resolvedUrls.local[0]);
   } finally {
-    await worker.dispose();
+    await server.close();
   }
 }

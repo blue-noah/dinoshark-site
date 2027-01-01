@@ -1,9 +1,9 @@
 # Dependencies' build scripts that pnpm may run: none. workerd and esbuild carry their program in
-# a package of its own, so wrangler works without them.
+# a package of its own, so cf works without them.
 allowBuilds:
   esbuild: false
   sharp: false
   workerd: false
-# miniflare, inside wrangler, pins a version of ws with known holes.
+# cf's Vite plugin pins a version of ws with known holes.
 overrides:
   ws: ^8.23.4

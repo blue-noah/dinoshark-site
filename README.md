@@ -20,7 +20,7 @@ pnpm build && pnpm og      # retake the social picture and the touch icon
 
 ## Publishing
 
-The site will be the Worker `dinoshark-site` on `dinoshark.keepcalm.fun`, with the game, published by its own repository, under `/play/`. The `ci` workflow publishes every merge into `main` once the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN`. **Do not add them before the game has moved to `/play/`**: the site would take its place.
+The site is the Worker `dinoshark-site` on `dinoshark.keepcalm.fun`, described in `cloudflare.config.ts` and published with `cf`. The game, published by its own repository, is under `/play/`. The `ci` workflow publishes every merge into `main` once the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN`. The build is made once: what is tested is what is published.
 
 `public/sw.js` throws away the copies that the game's service worker left when the game was at the root.
 
