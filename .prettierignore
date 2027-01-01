@@ -1,6 +1,5 @@
-dist/
+.cloudflare/
 node_modules/
-.wrangler/
 pnpm-lock.yaml
 templates/
 img/

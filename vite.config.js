@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
 import handlebars from 'vite-plugin-handlebars';
 import { en } from './data/en.js';
 import { it } from './data/it.js';
@@ -36,6 +37,7 @@ for (const name of names) {
 
 const seoFiles = () => ({
   name: 'seo-files',
+  applyToEnvironment: ({ name }) => name === 'client',
   generateBundle() {
     const urls = names.flatMap((name) => {
       const alternates = [en, it]
@@ -65,6 +67,7 @@ const seoFiles = () => ({
 const contentSecurityPolicy = () => ({
   name: 'content-security-policy',
   apply: 'build',
+  applyToEnvironment: ({ name }) => name === 'client',
   async writeBundle({ dir }, bundle) {
     const html = await Promise.all(
       Object.keys(bundle)
@@ -88,13 +91,14 @@ const publishedGame = () => ({
   name: 'published-game',
   configureServer({ middlewares }) {
     middlewares.use('/play/', (_, response) => {
-      response.writeHead(302, { Location: `${site}/` }).end();
+      response.writeHead(302, { Location: `${site}/play/` }).end();
     });
   }
 });
 
 export default defineConfig({
   plugins: [
+    cloudflare(),
     publishedGame(),
     seoFiles(),
     contentSecurityPolicy(),
@@ -104,7 +108,14 @@ export default defineConfig({
     // The CSS ships as written, native nesting included.
     cssTarget: ['chrome120', 'edge120', 'firefox117', 'safari17.2'],
     assetsInlineLimit: 0,
-    modulePreload: { polyfill: false },
-    rolldownOptions: { input: Object.keys(pages).map((page) => resolve(root, page.slice(1))) }
+    modulePreload: { polyfill: false }
+  },
+  // The pages only: the Worker, the other thing built here, has its own entry.
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: { input: Object.keys(pages).map((page) => resolve(root, page.slice(1))) }
+      }
+    }
   }
 });
