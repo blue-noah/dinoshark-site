@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later
+     The page around webBlueMSX+ (https://github.com/fuujii256/WebBlueMSX-Plus) for Dinoshark: it
+     starts the emulator with the game's cartridge in slot 1, and gives touch screens three buttons.
+     It is part of the player, and like it under the GNU GPL 2.0 or later; the game is a separate
+     work that the player loads. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Dinoshark in webBlueMSX+</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          1rem/1.4 system-ui,
+          sans-serif;
+        --surface: oklch(16% 0.03 285);
+        --button: oklch(33% 0.08 285);
+        --pressed: oklch(85% 0.16 90);
+        --ink: oklch(24% 0.06 285);
+        --text: oklch(97% 0.01 285);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: var(--surface);
+        color: var(--text);
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      #stage {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        image-rendering: pixelated;
+        outline: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: var(--button);
+        border: 0;
+        border-radius: 12px;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 1rem;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--pressed);
+        outline-offset: 2px;
+      }
+      #start {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.8rem;
+        padding: 1rem;
+        text-align: center;
+        background: var(--surface);
+      }
+      #start button {
+        background: var(--pressed);
+        color: var(--ink);
+        font-size: 1.6rem;
+        font-weight: 800;
+        padding: 0.5rem 2.2rem;
+      }
+      #start p {
+        margin: 0;
+        min-height: 1.4em;
+      }
+      #bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+      }
+      #bar span {
+        flex: 1;
+        min-width: 10rem;
+      }
+      #bar a {
+        color: inherit;
+      }
+      #pad {
+        display: none;
+        justify-content: space-between;
+        padding: 0.6rem;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #pad div {
+        display: flex;
+        gap: 0.6rem;
+      }
+      #pad button {
+        width: 76px;
+        height: 76px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 2rem;
+        touch-action: none;
+      }
+      #pad button.down {
+        background: var(--pressed);
+        color: var(--ink);
+      }
+      @media (pointer: coarse) {
+        #pad {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="canvas" width="544" height="480" tabindex="0" aria-label="MSX"></canvas>
+      <div id="start">
+        <button id="go" type="button">Start</button>
+        <p id="message" role="status"></p>
+      </div>
+    </div>
+    <div id="pad">
+      <div>
+        <button type="button" data-code="ArrowLeft" data-word="left">◀</button>
+        <button type="button" data-code="ArrowRight" data-word="right">▶</button>
+      </div>
+      <div><button type="button" data-code="Space" data-word="jump">▲</button></div>
+    </div>
+    <div id="bar">
+      <span
+        >webBlueMSX+ ·
+        <a href="licenses/" target="_blank" rel="noopener" data-text="licences"></a> ·
+        <a href="player-source.tar.xz" download data-text="source"></a
+      ></span>
+      <button id="mute" type="button" data-code="KeyM" data-word="mute">♪</button>
+      <button id="full" type="button" data-text="full"></button>
+    </div>
+    <script>
+      'use strict';
+      // The page around this one says its language after the #.
+      const WORDS = {
+        en: {
+          left: 'Left',
+          right: 'Right',
+          jump: 'Jump',
+          mute: 'Sound on or off',
+          full: 'Full screen',
+          licences: 'Licences',
+          source: 'Source',
+          loading: 'Loading…',
+          failed: 'It did not start. Try again.',
+          again: 'Try again'
+        },
+        it: {
+          left: 'Sinistra',
+          right: 'Destra',
+          jump: 'Salta',
+          mute: 'Suono acceso o spento',
+          full: 'Schermo intero',
+          licences: 'Licenze',
+          source: 'Sorgente',
+          loading: 'Sto caricando…',
+          failed: 'Non è partito. Riprova.',
+          again: 'Riprova'
+        },
+        ja: {
+          left: '左',
+          right: '右',
+          jump: 'ジャンプ',
+          mute: '音のオン・オフ',
+          full: '全画面',
+          licences: 'ライセンス',
+          source: 'ソースコード',
+          loading: '読み込み中…',
+          failed: '起動できませんでした。もう一度お試しください。',
+          again: 'もう一度'
+        }
+      };
+      const lang = Object.hasOwn(WORDS, location.hash.slice(1)) ? location.hash.slice(1) : 'en';
+      const words = WORDS[lang];
+      document.documentElement.lang = lang;
+      for (const element of document.querySelectorAll('[data-word]')) {
+        element.setAttribute('aria-label', words[element.dataset.word]);
+      }
+      for (const element of document.querySelectorAll('[data-text]')) {
+        element.textContent = words[element.dataset.text];
+      }
+
+      const at = (id) => document.getElementById(id);
+      const [stage, canvas, start, message, go] = ['stage', 'canvas', 'start', 'message', 'go'].map(
+        at
+      );
+      const ROM = '/media/dinoshark.rom';
+
+      // The emulator chooses the canvas's own size; the page only scales it.
+      function fit() {
+        const scale = Math.min(
+          stage.clientWidth / canvas.width,
+          stage.clientHeight / canvas.height
+        );
+        const dots = window.devicePixelRatio || 1;
+        for (const side of ['width', 'height']) {
+          canvas.style[side] = `${Math.max(1, Math.floor(canvas[side] * scale * dots)) / dots}px`;
+        }
+      }
+      new ResizeObserver(fit).observe(stage);
+      new MutationObserver(fit).observe(canvas, {
+        attributes: true,
+        attributeFilter: ['width', 'height']
+      });
+
+      function failed() {
+        message.textContent = words.failed;
+        start.hidden = false;
+        go.hidden = false;
+        go.textContent = words.again;
+        // With the page around it: after a new version, only that page knows the new address.
+        go.onclick = () => top.location.reload();
+      }
+
+      // It loads only after a click, which browsers want before they let a page make sounds.
+      go.onclick = async () => {
+        go.hidden = true;
+        message.textContent = words.loading;
+        let rom;
+        try {
+          const answer = await fetch('dinoshark.rom');
+          if (!answer.ok) throw new Error(answer.status);
+          rom = new Uint8Array(await answer.arrayBuffer());
+        } catch {
+          return failed();
+        }
+        window.Module = {
+          canvas,
+          print: (text) => console.log(text),
+          printErr: (text) => console.log(text),
+          onRuntimeInitialized() {
+            start.hidden = true;
+            fit();
+            canvas.focus();
+            Module.FS.mkdirTree('/media');
+            Module.FS.writeFile(ROM, rom);
+            Module.ccall('webInsertMedia', 'void', ['string'], [ROM]);
+          },
+          onAbort: failed
+        };
+        const script = document.createElement('script');
+        script.src = 'bluemsx.js';
+        script.onerror = failed;
+        document.body.append(script);
+      };
+
+      at('full').onclick = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.().catch(() => {});
+        canvas.focus();
+      };
+      // iPhones have no full screen for pages.
+      at('full').hidden = !document.fullscreenEnabled;
+
+      // The keys of the game must not scroll the page. The emulator hears them on the window.
+      addEventListener('keydown', (event) => {
+        if (event.target === canvas && /^(Arrow|Space$)/.test(event.code)) event.preventDefault();
+      });
+      stage.addEventListener('click', () => canvas.focus());
+
+      // A button is a key held down.
+      const KEYS = { ArrowLeft: 37, ArrowRight: 39, Space: 32, KeyM: 77 };
+      function key(type, code) {
+        const name = { Space: ' ', KeyM: 'm' }[code] ?? code;
+        const [keyCode, which] = [KEYS[code], KEYS[code]];
+        const init = { code, key: name, keyCode, which, bubbles: true, cancelable: true };
+        canvas.dispatchEvent(new KeyboardEvent(type, init));
+      }
+      for (const button of document.querySelectorAll('[data-code]')) {
+        const { code } = button.dataset;
+        const release = () => {
+          if (!button.classList.contains('down')) return;
+          button.classList.remove('down');
+          key('keyup', code);
+        };
+        button.addEventListener('pointerdown', (event) => {
+          event.preventDefault();
+          button.setPointerCapture(event.pointerId);
+          button.classList.add('down');
+          key('keydown', code);
+        });
+        for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+          button.addEventListener(end, release);
+        }
+        button.addEventListener('contextmenu', (event) => event.preventDefault());
+      }
+    </script>
+  </body>
+</html>

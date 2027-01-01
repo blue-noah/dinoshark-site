@@ -1,0 +1,79 @@
+// Japanese, for the MSX pages only: the other pages it leads to are the English ones, and say so.
+export const ja = {
+  lang: 'ja',
+  locale: 'ja_JP',
+  label: '日本語',
+  paths: {
+    home: '/',
+    amiga: '/amiga',
+    msx: '/ja/msx',
+    privacy: '/privacy',
+    'msx-play': '/ja/msx/play'
+  },
+  skip: '本文へ移動',
+  foods: {},
+  critters: {},
+  footer: {
+    home: 'Dinoshark（英語）',
+    amiga: 'Amiga 1200（英語）',
+    msx: 'MSX2++',
+    privacy: '記録していること（英語）',
+    more: 'keepcalm.funのほかのゲーム（英語）'
+  },
+  pages: {
+    msx: {
+      title: 'MSX版Dinoshark：V9968対応の新作アクションをブラウザで',
+      description:
+        '小さな子どものための新作アクションゲーム「Dinoshark（ディノシャーク）」のMSX版。映像チップV9968を使ったビーチの最初の面を、ブラウザ上のエミュレーターで無料で遊べます。',
+      heading: 'MSX版 Dinoshark',
+      lead: '恐竜とサメが半分ずつのディノシャークが、野菜や果物を食べながら進むゲームです。80年代生まれのMSXと、新しい映像チップV9968で動きます。まだ開発中ですが、最初の面はここで遊べます。',
+      alt: 'MSX版のビーチ。ディノシャークがカニの上を飛びこえ、カタツムリに向かってジャンプしている。',
+      day: {
+        title: 'ビーチの一日',
+        text: '遊んでいるうちに、空の色が朝から夕焼けへと変わります。そのあとは、おやすみの時間です。',
+        steps: ['朝', '午後', '夕方']
+      },
+      made: {
+        title: 'しくみ',
+        text: [
+          'プログラムはRustで書かれ、512KBのカートリッジに収まっています。',
+          'ディノシャーク、生き物、食べ物は、V9968のスプライトです。空の色はドットごとに混ぜ合わせ、朝から夕方へと変えています。',
+          'V9968は、本体に内蔵されていても、カートリッジでも使えます。'
+        ]
+      },
+      runs: {
+        title: '今できること',
+        list: [
+          'タイトル画面と、その音楽。',
+          'ビーチの最初の面。食べ物、生き物、効果音も入っています。',
+          'V9968を内蔵したMSX2+、またはV9968カートリッジを挿したMSX2+で動きます。動きのなめらかさは、Amiga版に及びません。'
+        ]
+      },
+      missing: {
+        title: 'まだできていないこと',
+        list: [
+          'ビーチの続きと、森と雪の面。',
+          'V9968の実機での確認。今のところ、エミュレーターでしか動かしていません。',
+          'ROMのダウンロード。準備ができたらここに置きます。時期は未定です。'
+        ]
+      },
+      note: '画像は、動作確認に使っているエミュレーターの画面です。',
+      play: 'MSX版で遊ぶ',
+      playNote: 'ブラウザ上のエミュレーターで動きます。インストールは必要ありません。',
+      whole: 'ほかの面も遊べるブラウザ版はこちら。',
+      sibling: 'Amiga版もあります（英語）。'
+    },
+    'msx-play': {
+      title: 'MSX版Dinosharkで遊ぶ',
+      description: 'MSX版Dinosharkの最初の面を、ブラウザ上のV9968搭載MSXエミュレーターで遊べます。',
+      heading: 'MSX版 Dinoshark',
+      keys: [
+        { key: '← →', does: '歩く。タイトル画面では難しさを選ぶ' },
+        { key: 'スペース', does: 'ジャンプ。タイトル画面ではスタート' },
+        { key: 'M', does: '音のオン・オフ' }
+      ],
+      note: 'スマートフォンでは、画面の下にボタンが出ます。',
+      back: 'MSX版について'
+    }
+  }
+};

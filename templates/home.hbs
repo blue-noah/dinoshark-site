@@ -21,7 +21,7 @@
     </div>
     <h1><img src="/img/logo.svg" width="864" height="212" alt="Dinoshark" /></h1>
     <a class="start" href="{{links.play}}">{{play}}</a>
-    <a class="lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}">{{other.label}}</a>
+    {{#each others}}<a class="lang" href="{{path}}" hreflang="{{lang}}" lang="{{lang}}">{{label}}</a>{{/each}}
   </header>
 
   <main id="content">

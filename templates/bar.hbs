@@ -1,5 +1,5 @@
 <a class="skip" href="#content">{{skip}}</a>
 <nav class="bar">
   <a href="{{paths.home}}"><img src="/img/logo.svg" width="864" height="212" alt="Dinoshark" /></a>
-  <a class="lang" href="{{other.path}}" hreflang="{{other.lang}}" lang="{{other.lang}}">{{other.label}}</a>
+  <span class="langs">{{#each others}}<a class="lang" href="{{path}}" hreflang="{{lang}}" lang="{{lang}}">{{label}}</a>{{/each}}</span>
 </nav>

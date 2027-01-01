@@ -1,0 +1,22 @@
+{
+  "copperline": {
+    "file": "copperline-web-1.5.0.tar.gz",
+    "from": "https://github.com/blue-noah/dinoshark-site/releases/download/emulators-1/",
+    "sha256": "3295fc6764bb0961b7a4386ad3b5f800836bec4bec561f15e488815d91174b37"
+  },
+  "webbluemsx": {
+    "file": "webbluemsx-plus-7466d1f.tar.gz",
+    "from": "https://github.com/blue-noah/dinoshark-site/releases/download/emulators-1/",
+    "sha256": "ebdcc6ccf32ad4c914245213a89263777b53428cb8ed43ce462447593cd6f2da"
+  },
+  "disk": {
+    "file": "dinoshark.adf",
+    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-2/",
+    "sha256": "b1cbda626eeb344c54d50e3e924a289f3b9ed8ce255b472510fc0f965ee8128b"
+  },
+  "cartridge": {
+    "file": "dinoshark.rom",
+    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-2/",
+    "sha256": "4ee3f5951dfacbd10e11a26ed8994a8d168ef6e7be111fad1a992a72f85f5ced"
+  }
+}

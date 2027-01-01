@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { readdirSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -6,24 +7,103 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import handlebars from 'vite-plugin-handlebars';
 import { en } from './data/en.js';
 import { it } from './data/it.js';
+import { ja } from './data/ja.js';
 import { critters, foods, links, shots, site } from './data/shared.js';
 
 const root = import.meta.dirname;
 const names = ['home', 'amiga', 'msx', 'privacy'];
-const files = { home: 'index.html', amiga: 'amiga.html', msx: 'msx.html', privacy: 'privacy.html' };
+const files = {
+  home: 'index.html',
+  amiga: 'amiga.html',
+  msx: 'msx.html',
+  privacy: 'privacy.html',
+  'amiga-play': 'amiga/play.html',
+  'msx-play': 'msx/play.html'
+};
 
-/** What a page's template sees: its words, the ones shared by its language, and its other half. */
-const context = (words, other, name) => ({
+/** The address of a player, whose folder is named after its content (scripts/players.mjs). */
+const player = (machine) => {
+  let folders = [];
+  try {
+    folders = readdirSync(resolve(root, 'public/players', machine));
+  } catch {}
+  if (folders.length !== 1) throw new Error('The players are not there: run pnpm players');
+  return `/players/${machine}/${folders[0]}/`;
+};
+
+const platforms = {
+  home: 'Web browser',
+  amiga: 'Amiga 1200',
+  msx: 'MSX2+ (V9968)'
+};
+
+/** What search engines read about the game on this page. */
+const structured = (words, name) => {
+  if (!platforms[name]) return null;
+  const { title, description } = words.pages[name];
+  const page = site + words.paths[name];
+  const game = {
+    '@type': 'VideoGame',
+    name: 'Dinoshark',
+    description,
+    url: page,
+    image: `${site}/${social(name)}`,
+    inLanguage: words.lang,
+    genre: 'Platform',
+    gamePlatform: platforms[name],
+    playMode: 'SinglePlayer',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: 3, suggestedMaxAge: 7 },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }
+  };
+  const trail = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Dinoshark', item: site + words.paths.home },
+      { '@type': 'ListItem', position: 2, name: title, item: page }
+    ]
+  };
+  const graph = name === 'home' ? [game] : [game, trail];
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+  return json.replaceAll('<', '\\u003c');
+};
+
+/** The picture that goes with a link to the page. */
+const social = (name) => {
+  const [machine] = name.split('-');
+  return shots[machine] ? `og-${machine}.jpg` : 'og.jpg';
+};
+
+/** The languages that have the page. */
+const speaking = (name) => [en, it, ja].filter(({ pages }) => pages[name]);
+
+/** What a page's template sees: its words, the ones shared by its language, and its translations. */
+const context = (words, name) => ({
   ...words,
   ...words.pages[name],
   name,
   isHome: name === 'home',
+  isPlay: name.endsWith('-play'),
+  og: social(name),
+  structured: structured(words, name),
   path: words.paths[name],
-  other: { ...words.other, path: other.paths[name] },
+  others: speaking(name)
+    .filter((other) => other !== words)
+    .map(({ lang, label, paths }) => ({ lang, label, path: paths[name] })),
   defaultPath: en.paths[name],
   site,
   links,
   shot: shots[name],
+  ...(shots[name] && {
+    playPath: words.paths[`${name}-play`],
+    siblingPath: words.paths[name === 'amiga' ? 'msx' : 'amiga']
+  }),
+  ...(name.endsWith('-play') && {
+    player: player(name.split('-')[0]),
+    about: words.paths[name.split('-')[0]]
+  }),
   foods: foods.map((food) => ({ ...food, name: words.foods[food.id] })),
   critters: critters.map((id) => ({ id, name: words.critters[id] }))
 });
@@ -31,9 +111,10 @@ const context = (words, other, name) => ({
 const pages = {
   '/404.html': { ...en, italian: it.notFound }
 };
-for (const name of names) {
-  pages[`/${files[name]}`] = context(en, it, name);
-  pages[`/it/${files[name]}`] = context(it, en, name);
+for (const name of Object.keys(files)) {
+  for (const words of speaking(name)) {
+    pages[`/${words === en ? '' : `${words.lang}/`}${files[name]}`] = context(words, name);
+  }
 }
 
 const seoFiles = () => ({
@@ -41,13 +122,13 @@ const seoFiles = () => ({
   applyToEnvironment: ({ name }) => name === 'client',
   generateBundle() {
     const urls = names.flatMap((name) => {
-      const alternates = [en, it]
+      const alternates = speaking(name)
         .map(
           ({ lang, paths }) =>
             `<xhtml:link rel="alternate" hreflang="${lang}" href="${site}${paths[name]}"/>`
         )
         .join('');
-      return [en, it].map(
+      return speaking(name).map(
         ({ paths }) => `<url><loc>${site}${paths[name]}</loc>${alternates}</url>`
       );
     });

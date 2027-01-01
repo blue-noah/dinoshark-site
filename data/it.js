@@ -1,8 +1,15 @@
 export const it = {
   lang: 'it',
   locale: 'it_IT',
-  paths: { home: '/it/', amiga: '/it/amiga', msx: '/it/msx', privacy: '/it/privacy' },
-  other: { lang: 'en', label: 'English' },
+  paths: {
+    home: '/it/',
+    amiga: '/it/amiga',
+    msx: '/it/msx',
+    privacy: '/it/privacy',
+    'amiga-play': '/it/amiga/play',
+    'msx-play': '/it/msx/play'
+  },
+  label: 'Italiano',
   skip: 'Vai al contenuto',
   play: 'Gioca',
   foods: {
@@ -95,8 +102,8 @@ export const it = {
           },
           { name: 'Su Mac e Linux', text: 'La versione da scaricare è in arrivo.' }
         ],
-        amiga: 'E sull’Amiga 1200, in lavorazione',
-        msx: 'E sull’MSX2++, in lavorazione'
+        amiga: 'Su Amiga 1200: il primo livello si gioca già',
+        msx: 'Su MSX2+ con il V9968: il primo livello si gioca già'
       },
       night: {
         title: 'Poi si va a dormire.',
@@ -105,11 +112,11 @@ export const it = {
       }
     },
     amiga: {
-      title: 'Dinoshark sull’Amiga 1200',
+      title: 'Dinoshark per Amiga 1200: si gioca nel browser',
       description:
-        'Lo stesso gioco, ridisegnato punto per punto per un computer del 1992. In lavorazione: che cosa funziona già e che cosa manca.',
-      heading: 'Anche su Amiga',
-      lead: 'Lo stesso gioco, ridisegnato punto per punto per un computer del 1992. È ancora in lavorazione.',
+        'Un platform nuovo per Amiga 1200, per bambini piccoli. Il primo livello della spiaggia si gioca qui, gratis, in un Amiga emulato nel browser: niente da installare.',
+      heading: 'Dinoshark su Amiga 1200',
+      lead: 'Lo stesso gioco, ridisegnato punto per punto per un computer del 1992. È ancora in lavorazione, ma il primo livello si gioca già qui.',
       alt: 'Il dinoshark salta sopra una lumaca nella spiaggia della versione Amiga.',
       day: {
         title: 'Una giornata in spiaggia',
@@ -132,14 +139,25 @@ export const it = {
         ]
       },
       note: 'Le immagini vengono dall’emulatore su cui lo proviamo.',
-      play: 'Intanto gioca nel browser'
+      play: 'Gioca su Amiga',
+      playNote: 'Nel browser, con un emulatore. Niente da installare.',
+      made: {
+        title: 'Com’è fatto',
+        text: [
+          'Il programma è scritto in Rust e sta su un dischetto.',
+          'Il copper, il chip che cambia i colori mentre la riga si disegna, colora il cielo, il mare e l’acqua delle buche. Il mattino diventa sera senza togliere tempo al gioco.',
+          'Basta un Amiga 1200 di serie. Se trova un 68030 e la Fast RAM, aggiunge movimento.'
+        ]
+      },
+      whole: 'La versione completa si gioca nel browser.',
+      sibling: 'C’è anche su MSX.'
     },
     msx: {
-      title: 'Dinoshark sull’MSX2++',
+      title: 'Dinoshark per MSX2+ con V9968: si gioca nel browser',
       description:
-        'Lo stesso gioco su un MSX, un computer di casa degli anni Ottanta, con un chip video nuovo. In lavorazione: che cosa funziona già e che cosa manca.',
-      heading: 'Anche su MSX',
-      lead: 'Lo stesso gioco su un computer di casa degli anni Ottanta, con un chip video nuovo: il V9968. È ancora in lavorazione.',
+        'Un platform nuovo per MSX2+ con il chip video V9968, per bambini piccoli. Il primo livello della spiaggia si gioca qui, gratis, in un MSX emulato nel browser.',
+      heading: 'Dinoshark su MSX',
+      lead: 'Lo stesso gioco su un computer di casa degli anni Ottanta, con un chip video nuovo: il V9968. È ancora in lavorazione, ma il primo livello si gioca già qui.',
       alt: 'Il dinoshark salta verso una lumaca, sopra un granchio, nella spiaggia della versione MSX.',
       day: {
         title: 'Una giornata in spiaggia',
@@ -163,7 +181,43 @@ export const it = {
         ]
       },
       note: 'Le immagini vengono dall’emulatore su cui lo proviamo.',
-      play: 'Intanto gioca nel browser'
+      play: 'Gioca su MSX',
+      playNote: 'Nel browser, con un emulatore. Niente da installare.',
+      made: {
+        title: 'Com’è fatto',
+        text: [
+          'Il programma è scritto in Rust e sta in una cartuccia da 512 KB.',
+          'Dinoshark, animaletti e cibi sono sprite del V9968. I colori del cielo sono mescolati punto per punto, e cambiano dal mattino alla sera.',
+          'Il V9968 può essere dentro il computer o su una cartuccia.'
+        ]
+      },
+      whole: 'La versione completa si gioca nel browser.',
+      sibling: 'C’è anche su Amiga.'
+    },
+    'amiga-play': {
+      title: 'Gioca a Dinoshark su Amiga 1200',
+      description: 'Il primo livello di Dinoshark in un Amiga 1200 emulato nel browser.',
+      heading: 'Dinoshark su Amiga 1200',
+      keys: [
+        { key: '← →', does: 'si cammina, e nella schermata iniziale si sceglie la difficoltà' },
+        { key: 'Spazio', does: 'si salta, e si comincia' },
+        { key: 'M', does: 'suono acceso o spento' },
+        { key: 'S', does: 'impostazioni' }
+      ],
+      note: 'Il dischetto qui gira più in fretta di uno vero: la schermata iniziale arriva in una decina di secondi.',
+      back: 'Che cos’è la versione Amiga'
+    },
+    'msx-play': {
+      title: 'Gioca a Dinoshark su MSX',
+      description: 'Il primo livello di Dinoshark in un MSX con il V9968 emulato nel browser.',
+      heading: 'Dinoshark su MSX',
+      keys: [
+        { key: '← →', does: 'si cammina, e nella schermata iniziale si sceglie la difficoltà' },
+        { key: 'Spazio', does: 'si salta, e si comincia' },
+        { key: 'M', does: 'suono acceso o spento' }
+      ],
+      note: 'Sul telefono i pulsanti sono sotto lo schermo.',
+      back: 'Che cos’è la versione MSX'
     },
     privacy: {
       title: 'Che cosa conta Dinoshark',

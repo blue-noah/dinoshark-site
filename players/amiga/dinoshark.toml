@@ -1,0 +1,18 @@
+# The title that Copperline's tools/publish-web packs in one page with the emulator.
+[game]
+title = "Dinoshark"
+id = "dinoshark-amiga"
+
+[payload]
+adf = "dinoshark.adf"
+
+[machine]
+model = "A1200"
+
+[display]
+shader = "none"
+bezel = "off"
+fullscreen = false
+
+[features]
+save_states = false

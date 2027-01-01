@@ -5,8 +5,8 @@ const MOST_BYTES = 256;
 
 const RULES = {
   v: (value) => value === 1,
-  page: (value) => ['home', 'amiga', 'msx', 'privacy'].includes(value),
-  lang: (value) => ['en', 'it'].includes(value),
+  page: (value) => ['home', 'amiga', 'msx', 'privacy', 'amiga-play', 'msx-play'].includes(value),
+  lang: (value) => ['en', 'it', 'ja'].includes(value),
   play: (value) => typeof value === 'boolean',
   more: (value) => typeof value === 'boolean'
 };

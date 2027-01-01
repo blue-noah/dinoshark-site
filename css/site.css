@@ -40,6 +40,12 @@
     --pad: clamp(1.5rem, 4vw, 4rem);
     --display: Grandstander, 'Arial Rounded MT Bold', system-ui, sans-serif;
   }
+  /* The site's fonts have no Japanese: those of the system do, in heavy weights too. */
+  :root:lang(ja) {
+    --japanese:
+      'Hiragino Sans', 'BIZ UDPGothic', 'Noto Sans JP', 'Noto Sans CJK JP', Meiryo, sans-serif;
+    --display: Grandstander, var(--japanese);
+  }
 }
 
 @layer base {
@@ -56,6 +62,19 @@
     color: var(--color-text-frame);
     background: var(--color-surface-frame);
     -webkit-text-size-adjust: 100%;
+  }
+  :root:lang(ja) {
+    font-family: 'Dino Text', var(--japanese);
+    line-height: 1.75;
+    line-break: strict;
+    & h1,
+    & h2 {
+      line-height: 1.25;
+      letter-spacing: 0;
+      /* A line ends between words, where the browser knows them. */
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
   }
   body {
     margin: 0;
@@ -151,6 +170,9 @@
   }
   .words--gold {
     background: var(--color-yellow);
+  }
+  .grown .words--sea {
+    grid-column: 1 / -1;
   }
   .grown .words--gold {
     align-content: start;
@@ -371,6 +393,30 @@
   .aside {
     padding: 0.6rem 1rem 0;
   }
+  .player {
+    & iframe {
+      display: block;
+      width: 100%;
+      height: max(24rem, 100svh - 8rem);
+      border: 0;
+      border-radius: 1.2rem;
+      background: oklch(16% 0.03 285);
+    }
+    & .words {
+      padding: 1.5rem 1rem;
+    }
+  }
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    padding: 0;
+    list-style: none;
+    & kbd {
+      font: inherit;
+      font-weight: 700;
+    }
+  }
   .plain {
     & .words {
       padding: clamp(2rem, 5vw, 4rem) 1rem 1rem;
@@ -580,6 +626,12 @@
     font-size: clamp(1.4rem, 2vw, 1.9rem);
   }
 
+  .langs {
+    display: flex;
+    & .lang {
+      padding-inline: clamp(0.5rem, 2vw, 1rem);
+    }
+  }
   .lang {
     padding: 0.35rem 1rem 0.25rem;
     border-radius: 2rem;
