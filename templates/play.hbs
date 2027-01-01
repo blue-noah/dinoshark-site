@@ -1,0 +1,13 @@
+<body data-page="{{name}}">
+  {{> bar}}
+  <main id="content" class="player">
+    <iframe src="{{player}}#{{lang}}" title="{{heading}}" allow="autoplay; fullscreen; gamepad"></iframe>
+    <div class="words">
+      <h1>{{heading}}</h1>
+      <ul class="keys">{{#each keys}}<li><kbd>{{key}}</kbd> {{does}}</li>{{/each}}</ul>
+      <p>{{note}}</p>
+      <p><a href="{{about}}">{{back}}</a></p>
+    </div>
+  </main>
+  {{> foot}}
+</body>

@@ -2,7 +2,10 @@
 import { chromium, firefox, webkit } from 'playwright';
 import { withSite } from './serve.mjs';
 
-const PAGES = ['', 'amiga', 'msx', 'privacy', 'it/', 'it/amiga', 'it/msx', 'it/privacy'];
+const PAGES = ['', 'amiga', 'amiga/play', 'msx', 'msx/play', 'privacy'].flatMap((path) => [
+  path,
+  `it/${path}`
+]);
 let failed = false;
 // A check that never ends is a failure too.
 setTimeout(() => {
@@ -97,6 +100,58 @@ async function cleanUp(base) {
   await browser.close();
 }
 
+const TITLE = 100;
+
+/** The games in their emulators: each starts, leaves its title when asked, and makes sounds. */
+async function emulators(base) {
+  const browser = await chromium.launch();
+  const game = async (machine, title) => {
+    const page = await browser.newPage({ locale: 'en-GB' });
+    page.on('pageerror', (error) => report(false, `${machine}: ${error.message}`));
+    page.on('console', (m) => {
+      if (/Content Security Policy/.test(m.text())) report(false, `${machine}: ${m.text()}`);
+    });
+    await page.goto(`${base}${machine}/play`, { waitUntil: 'load' });
+    const frame = page.frameLocator('iframe');
+    const screen = frame.locator('canvas');
+    const dots = async () => {
+      const png = (await screen.screenshot()).toString('base64');
+      return page.evaluate(async (data) => {
+        const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+        const image = await createImageBitmap(new Blob([bytes]));
+        const context = new OffscreenCanvas(128, 96).getContext('2d');
+        context.imageSmoothingEnabled = false;
+        context.drawImage(image, 0, 0, 128, 96);
+        return [...new Uint32Array(context.getImageData(0, 0, 128, 96).data.buffer)];
+      }, png);
+    };
+    const colours = async () => new Set(await dots()).size;
+    await frame.getByRole('button', { name: 'Start' }).click();
+    // The machine's own start screens have a few colours; the title has many more.
+    let seen = 0;
+    for (let i = 0; i < title && (seen = await colours()) < TITLE; i++) {
+      await page.waitForTimeout(1000);
+      if (process.env.SHOTS) console.log(`  ${machine} ${i}: ${seen}`);
+    }
+    report(seen >= TITLE, `${machine}: the title appears, with ${seen} colours`);
+    await page.waitForTimeout(1500);
+    // The title moves only here and there, so most of its dots stay as they are; the game changes all.
+    const before = await dots();
+    await page.keyboard.press('Space', { delay: 200 });
+    await page.waitForTimeout(8000);
+    const after = await dots();
+    const same = after.filter((dot, i) => dot === before[i]).length / after.length;
+    report(
+      same < 0.5,
+      `${machine}: Space starts the game, ${Math.round(same * 100)}% is the title`
+    );
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${machine}.png` });
+    await page.close();
+  };
+  await Promise.all([game('amiga', 40), game('msx', 30)]);
+  await browser.close();
+}
+
 async function answers(base) {
   const get = (path) => fetch(new URL(path, base), { redirect: 'manual' });
   for (const file of [
@@ -120,6 +175,25 @@ async function answers(base) {
     const right = lost.status === 404 && lost.headers.get('cache-control') === 'no-store';
     report(right && (await lost.text()).includes('/it/'), `/${path} is a 404 nobody keeps`);
   }
+  const map = await (await get('sitemap.xml')).text();
+  report(map.includes('/it/msx<') && !map.includes('/play'), 'the site map has the right pages');
+  for (const machine of ['amiga', 'msx']) {
+    const play = await (await get(`${machine}/play`)).text();
+    report(play.includes('content="noindex"'), `/${machine}/play is not for search engines`);
+    const about = await (await get(machine)).text();
+    const data = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(about)?.[1];
+    report(JSON.parse(data)['@graph'].length === 2, `/${machine} tells search engines what it is`);
+    report(
+      (await get(/og-\w+\.jpg/.exec(about)[0])).ok,
+      `/${machine} has its own picture for links`
+    );
+    const player = await get(/<iframe src="([^"#]+)/.exec(play)[1]);
+    const kept = player.headers.get('cache-control').includes('immutable');
+    const policy = player.headers.get('content-security-policy');
+    const framed =
+      policy.includes("frame-ancestors 'self'") && !policy.includes("ancestors 'none'");
+    report(player.ok && kept && framed, `/${machine}/play finds its player`);
+  }
   const short = await get('play');
   const target = new URL(short.headers.get('location') ?? '', base).pathname;
   report(short.status === 301 && target === '/play/', '/play leads to /play/');
@@ -131,6 +205,7 @@ await withSite((base) =>
   Promise.all([
     ...[chromium, firefox, webkit].map((type) => visit(type, base)),
     cleanUp(base),
+    emulators(base),
     answers(base)
   ])
 );
