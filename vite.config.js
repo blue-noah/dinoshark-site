@@ -6,11 +6,11 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import handlebars from 'vite-plugin-handlebars';
 import { en } from './data/en.js';
 import { it } from './data/it.js';
-import { critters, foods, links, site } from './data/shared.js';
+import { critters, foods, links, shots, site } from './data/shared.js';
 
 const root = import.meta.dirname;
-const names = ['home', 'amiga', 'privacy'];
-const files = { home: 'index.html', amiga: 'amiga.html', privacy: 'privacy.html' };
+const names = ['home', 'amiga', 'msx', 'privacy'];
+const files = { home: 'index.html', amiga: 'amiga.html', msx: 'msx.html', privacy: 'privacy.html' };
 
 /** What a page's template sees: its words, the ones shared by its language, and its other half. */
 const context = (words, other, name) => ({
@@ -23,6 +23,7 @@ const context = (words, other, name) => ({
   defaultPath: en.paths[name],
   site,
   links,
+  shot: shots[name],
   foods: foods.map((food) => ({ ...food, name: words.foods[food.id] })),
   critters: critters.map((id) => ({ id, name: words.critters[id] }))
 });
