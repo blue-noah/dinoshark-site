@@ -11,12 +11,12 @@
   },
   "disk": {
     "file": "dinoshark.adf",
-    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-2/",
-    "sha256": "b1cbda626eeb344c54d50e3e924a289f3b9ed8ce255b472510fc0f965ee8128b"
+    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-3/",
+    "sha256": "c8d962e69ebe025b2030b5fe0b5f32cd21162741dc9e1ed54722481d6e0b3f2c"
   },
   "cartridge": {
     "file": "dinoshark.rom",
-    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-2/",
-    "sha256": "4ee3f5951dfacbd10e11a26ed8994a8d168ef6e7be111fad1a992a72f85f5ced"
+    "from": "https://github.com/blue-noah/dinoshark-game/releases/download/retro-3/",
+    "sha256": "09e77cdd292c98be76589ceaa20532df421eae0ab3c24312cb90f0756b22e02a"
   }
 }
