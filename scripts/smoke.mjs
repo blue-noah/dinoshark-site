@@ -2,7 +2,7 @@
 import { chromium, firefox, webkit } from 'playwright';
 import { withSite } from './serve.mjs';
 
-const PAGES = ['', 'amiga', 'privacy', 'it/', 'it/amiga', 'it/privacy'];
+const PAGES = ['', 'amiga', 'msx', 'privacy', 'it/', 'it/amiga', 'it/msx', 'it/privacy'];
 let failed = false;
 // A check that never ends is a failure too.
 setTimeout(() => {

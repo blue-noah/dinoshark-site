@@ -1,7 +1,7 @@
 export const it = {
   lang: 'it',
   locale: 'it_IT',
-  paths: { home: '/it/', amiga: '/it/amiga', privacy: '/it/privacy' },
+  paths: { home: '/it/', amiga: '/it/amiga', msx: '/it/msx', privacy: '/it/privacy' },
   other: { lang: 'en', label: 'English' },
   skip: 'Vai al contenuto',
   play: 'Gioca',
@@ -29,6 +29,7 @@ export const it = {
   footer: {
     home: 'Dinoshark',
     amiga: 'Amiga 1200',
+    msx: 'MSX2++',
     privacy: 'Che cosa contiamo',
     more: 'Altri giochi calmi su keepcalm.fun'
   },
@@ -94,7 +95,8 @@ export const it = {
           },
           { name: 'Su Mac e Linux', text: 'La versione da scaricare è in arrivo.' }
         ],
-        amiga: 'E sull’Amiga 1200, in lavorazione'
+        amiga: 'E sull’Amiga 1200, in lavorazione',
+        msx: 'E sull’MSX2++, in lavorazione'
       },
       night: {
         title: 'Poi si va a dormire.',
@@ -127,6 +129,37 @@ export const it = {
         list: [
           'Il resto della spiaggia, il bosco e la neve.',
           'Il disco da scaricare. Sarà qui quando è pronto, senza promettere una data.'
+        ]
+      },
+      note: 'Le immagini vengono dall’emulatore su cui lo proviamo.',
+      play: 'Intanto gioca nel browser'
+    },
+    msx: {
+      title: 'Dinoshark sull’MSX2++',
+      description:
+        'Lo stesso gioco su un MSX, un computer di casa degli anni Ottanta, con un chip video nuovo. In lavorazione: che cosa funziona già e che cosa manca.',
+      heading: 'Anche su MSX',
+      lead: 'Lo stesso gioco su un computer di casa degli anni Ottanta, con un chip video nuovo: il V9968. È ancora in lavorazione.',
+      alt: 'Il dinoshark salta verso una lumaca, sopra un granchio, nella spiaggia della versione MSX.',
+      day: {
+        title: 'Una giornata in spiaggia',
+        text: 'La luce cambia mentre si gioca, dal mattino al tramonto. Poi si va a dormire.',
+        steps: ['Mattina', 'Pomeriggio', 'Tramonto']
+      },
+      runs: {
+        title: 'Che cosa funziona già',
+        list: [
+          'La schermata iniziale, con la sua musica.',
+          'Il primo livello della spiaggia, con cibi, animaletti e suoni.',
+          'Su un MSX2+ con il V9968, interno o su cartuccia. È meno fluido che su Amiga.'
+        ]
+      },
+      missing: {
+        title: 'Che cosa manca',
+        list: [
+          'Il resto della spiaggia, il bosco e la neve.',
+          'Una prova su un V9968 vero: finora ha girato solo nell’emulatore.',
+          'La ROM da scaricare. Sarà qui quando è pronta, senza promettere una data.'
         ]
       },
       note: 'Le immagini vengono dall’emulatore su cui lo proviamo.',

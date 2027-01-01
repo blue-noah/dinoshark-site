@@ -1,7 +1,7 @@
 export const en = {
   lang: 'en',
   locale: 'en_GB',
-  paths: { home: '/', amiga: '/amiga', privacy: '/privacy' },
+  paths: { home: '/', amiga: '/amiga', msx: '/msx', privacy: '/privacy' },
   other: { lang: 'it', label: 'Italiano' },
   skip: 'Skip to the content',
   play: 'Play',
@@ -29,6 +29,7 @@ export const en = {
   footer: {
     home: 'Dinoshark',
     amiga: 'Amiga 1200',
+    msx: 'MSX2++',
     privacy: 'What we count',
     more: 'More calm games on keepcalm.fun'
   },
@@ -97,7 +98,8 @@ export const en = {
           },
           { name: 'On Mac and Linux', text: 'A version to download is on its way.' }
         ],
-        amiga: 'And on the Amiga 1200, in the works'
+        amiga: 'And on the Amiga 1200, in the works',
+        msx: 'And on the MSX2++, in the works'
       },
       night: {
         title: 'Then it’s bedtime.',
@@ -130,6 +132,37 @@ export const en = {
         list: [
           'The rest of the beach, the wood and the snow.',
           'A disk to download. It will be here when it is ready, with no date promised.'
+        ]
+      },
+      note: 'The pictures come from the emulator we test it on.',
+      play: 'Meanwhile, play in the browser'
+    },
+    msx: {
+      title: 'Dinoshark on the MSX2++',
+      description:
+        'The same game on an MSX, a home computer from the Eighties, with a new video chip. In the works: what already runs and what is missing.',
+      heading: 'On an MSX, too',
+      lead: 'The same game on a home computer from the Eighties, with a new video chip: the V9968. It is still in the works.',
+      alt: 'The dinoshark jumps towards a snail, above a crab, on the MSX version of the beach.',
+      day: {
+        title: 'One day at the beach',
+        text: 'The light changes as you go, from morning to sunset. Then it’s bedtime.',
+        steps: ['Morning', 'Afternoon', 'Sunset']
+      },
+      runs: {
+        title: 'What already runs',
+        list: [
+          'The title screen, with its music.',
+          'The first level of the beach, with food, critters and sounds.',
+          'On an MSX2+ with the V9968, built in or on a cartridge. It is less smooth than on the Amiga.'
+        ]
+      },
+      missing: {
+        title: 'What is missing',
+        list: [
+          'The rest of the beach, the wood and the snow.',
+          'A try on a real V9968: so far it has only run in the emulator.',
+          'A ROM to download. It will be here when it is ready, with no date promised.'
         ]
       },
       note: 'The pictures come from the emulator we test it on.',

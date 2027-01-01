@@ -24,3 +24,9 @@ export const foods = [
 ];
 
 export const critters = ['crab', 'snail', 'hedgehog', 'penguin', 'imp'];
+
+/** The size of the pictures of the other computers, img/<page>-1.png to -4.png. */
+export const shots = {
+  amiga: { width: 320, height: 256 },
+  msx: { width: 248, height: 212 }
+};
