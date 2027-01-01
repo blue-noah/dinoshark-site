@@ -6,8 +6,8 @@
 {{#if isPlay}}  <meta name="robots" content="noindex" />
 {{/if}}  <link rel="canonical" href="{{site}}{{path}}" />
   <link rel="alternate" hreflang="{{lang}}" href="{{site}}{{path}}" />
-  <link rel="alternate" hreflang="{{other.lang}}" href="{{site}}{{other.path}}" />
-  <link rel="alternate" hreflang="x-default" href="{{site}}{{defaultPath}}" />
+{{#each others}}  <link rel="alternate" hreflang="{{lang}}" href="{{../site}}{{path}}" />
+{{/each}}  <link rel="alternate" hreflang="x-default" href="{{site}}{{defaultPath}}" />
   <meta name="theme-color" content="#302b58" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dinoshark" />
@@ -21,14 +21,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <!-- First visit to an English page with an Italian browser: go to the Italian one. The language
-       switch stores the choice, which wins from then on. The Italian pages never send anyone away:
+  <!-- First visit to an English page with an Italian or Japanese browser: go to that language, if the
+       page has it. The language
+       switch stores the choice, which wins from then on. The other pages never send anyone away:
        search engines browse in English and have to be able to read them. -->
   <script>
     try {
-      const lang = localStorage.getItem('lang') ?? navigator.language;
-      const italian = document.querySelector('link[hreflang=it]');
-      if (document.documentElement.lang === 'en' && /^it\b/i.test(lang)) location.replace(new URL(italian.href).pathname + location.hash);
+      const lang = (localStorage.getItem('lang') ?? navigator.language).slice(0, 2).toLowerCase();
+      const own = lang !== 'en' && document.querySelector(`link[hreflang=${lang}]`);
+      if (document.documentElement.lang === 'en' && own) location.replace(new URL(own.href).pathname + location.hash);
     } catch {}
     addEventListener('click', ({ target }) => {
       const link = target.closest('.lang');

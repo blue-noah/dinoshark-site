@@ -187,9 +187,21 @@
           loading: 'Sto caricando…',
           failed: 'Non è partito. Riprova.',
           again: 'Riprova'
+        },
+        ja: {
+          left: '左',
+          right: '右',
+          jump: 'ジャンプ',
+          mute: '音のオン・オフ',
+          full: '全画面',
+          licences: 'ライセンス',
+          source: 'ソースコード',
+          loading: '読み込み中…',
+          failed: '起動できませんでした。もう一度お試しください。',
+          again: 'もう一度'
         }
       };
-      const lang = location.hash === '#it' ? 'it' : 'en';
+      const lang = Object.hasOwn(WORDS, location.hash.slice(1)) ? location.hash.slice(1) : 'en';
       const words = WORDS[lang];
       document.documentElement.lang = lang;
       for (const element of document.querySelectorAll('[data-word]')) {
