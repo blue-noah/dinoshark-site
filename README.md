@@ -1,9 +1,10 @@
 # dinoshark-site
 
-The site around [Dinoshark](https://github.com/blue-noah/dinoshark-game), a platformer for five-year-olds: what it is, where to play it, the Amiga and MSX versions in the works, and what the statistics count. In English at `/` and in Italian at `/it/`. Static pages built with Vite, and a small Cloudflare Worker for the statistics and the 404s.
+The site around [Dinoshark](https://github.com/blue-noah/dinoshark-game), a platformer for five-year-olds: what it is, where to play it, the Amiga and MSX versions in the works, which play in free emulators, and what the statistics count. In English at `/` and in Italian at `/it/`. Static pages built with Vite, and a small Cloudflare Worker for the statistics and the 404s.
 
 ```sh
 pnpm install
+pnpm players               # the emulators with the games: needed once, before dev and build
 pnpm dev
 pnpm test                  # the statistics
 pnpm build && pnpm smoke   # the site in three browsers, served by its Worker
@@ -14,6 +15,7 @@ pnpm build && pnpm og      # retake the social picture and the touch icon
 
 - `data/en.js`, `data/it.js`: the words. `data/shared.js`: addresses, foods and critters.
 - `templates/`: one file per page, and the parts they share. `css/site.css`: all of the style.
+- `players/`: the emulators of `/amiga/play` and `/msx/play`, downloaded ready and checked. A new disk or cartridge is a new `retro-N` release of the game, and its checksum in `players/players.json`.
 - `js/`: the sounds, computed as the game computes them, and the anonymous count.
 - `worker/`: what answers `/api/stats` and what does not exist.
 - `img/`: drawings and pictures from the game. `img/logo.svg` puts together the letters of its title screen.

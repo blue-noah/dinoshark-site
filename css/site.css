@@ -152,6 +152,9 @@
   .words--gold {
     background: var(--color-yellow);
   }
+  .grown .words--sea {
+    grid-column: 1 / -1;
+  }
   .grown .words--gold {
     align-content: start;
   }
@@ -370,6 +373,30 @@
   }
   .aside {
     padding: 0.6rem 1rem 0;
+  }
+  .player {
+    & iframe {
+      display: block;
+      width: 100%;
+      height: max(24rem, 100svh - 8rem);
+      border: 0;
+      border-radius: 1.2rem;
+      background: oklch(16% 0.03 285);
+    }
+    & .words {
+      padding: 1.5rem 1rem;
+    }
+  }
+  .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    padding: 0;
+    list-style: none;
+    & kbd {
+      font: inherit;
+      font-weight: 700;
+    }
   }
   .plain {
     & .words {

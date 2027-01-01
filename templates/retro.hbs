@@ -5,7 +5,8 @@
       <div class="words">
         <h1>{{heading}}</h1>
         <p class="words__lead">{{lead}}</p>
-        <p><a class="start start--still" href="{{links.play}}">{{play}}</a></p>
+        <p><a class="start start--still" href="{{playPath}}">{{play}}</a></p>
+        <p>{{playNote}}</p>
       </div>
       <img class="panel pixels" src="/img/{{name}}-1.png" width="{{shot.width}}" height="{{shot.height}}" alt="{{alt}}" />
     </section>
@@ -19,6 +20,10 @@
       <figure class="panel"><img class="pixels" src="/img/{{name}}-4.png" width="{{shot.width}}" height="{{shot.height}}" alt="" loading="lazy" /><figcaption>{{day.steps.[2]}}</figcaption></figure>
     </section>
     <section class="grown">
+      <div class="panel words words--sea">
+        <h2>{{made.title}}</h2>
+        {{#each made.text}}<p>{{this}}</p>{{/each}}
+      </div>
       <div class="panel words words--green">
         <h2>{{runs.title}}</h2>
         <ul>{{#each runs.list}}<li>{{this}}</li>{{/each}}</ul>
@@ -28,7 +33,7 @@
         <ul>{{#each missing.list}}<li>{{this}}</li>{{/each}}</ul>
       </div>
     </section>
-    <p class="aside">{{note}}</p>
+    <p class="aside">{{note}} <a href="{{links.play}}">{{whole}}</a> <a href="{{siblingPath}}">{{sibling}}</a></p>
   </main>
   {{> foot}}
 </body>

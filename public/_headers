@@ -3,8 +3,22 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: no-cache
 # The build replaces INLINE_SCRIPTS with the hashes of what the pages carry inline.
-  Content-Security-Policy: default-src 'none'; script-src 'self' INLINE_SCRIPTS; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' INLINE_SCRIPTS; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 # These carry a hash of their content in the name.
 /assets/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+# The emulators, which only this site frames. Their folders are named after their content.
+/players/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  ! Content-Security-Policy
+/players/amiga/*
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' data: blob:; media-src data: blob:; worker-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+/players/msx/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+# Cloudflare compresses by type, and never application/octet-stream: these two shrink to a third.
+/players/msx/:build/dinoshark.rom
+  Content-Type: application/wasm
+/players/msx/:build/bluemsx.data
+  Content-Type: application/wasm

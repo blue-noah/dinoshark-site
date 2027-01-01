@@ -32,6 +32,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      # The emulators and the games come ready from two releases, checked by their SHA-256: nothing is
+      # compiled here. They are downloaded again only when players.json changes.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/dinoshark-site
+          key: players-${{ hashFiles('players/players.json') }}
+      - run: pnpm players
+        env:
+          PYTHON: python3
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
