@@ -20,6 +20,20 @@ export const ja = {
     privacy: '記録していること（英語）',
     more: 'keepcalm.funのほかのゲーム（英語）'
   },
+  keyboard: {
+    title: 'キーボード',
+    or: 'または',
+    names: { Space: 'スペース' },
+    does: {
+      walk: '歩く。タイトル画面では難しさを選ぶ',
+      jump: 'ジャンプ。タイトル画面ではスタート',
+      open_map: 'ワールドマップを開く',
+      sound: '音のオン・オフ',
+      open_settings: '設定',
+      to_title: 'タイトル画面に戻る',
+      quit: 'ゲームを終わる（確認あり）'
+    }
+  },
   pages: {
     msx: {
       title: 'MSX版Dinoshark：V9968対応の新作アクションをブラウザで',
@@ -67,11 +81,6 @@ export const ja = {
       title: 'MSX版Dinosharkで遊ぶ',
       description: 'MSX版Dinosharkの最初の面を、ブラウザ上のV9968搭載MSXエミュレーターで遊べます。',
       heading: 'MSX版 Dinoshark',
-      keys: [
-        { key: '← →', does: '歩く。タイトル画面では難しさを選ぶ' },
-        { key: 'スペース', does: 'ジャンプ。タイトル画面ではスタート' },
-        { key: 'M', does: '音のオン・オフ' }
-      ],
       note: 'スマートフォンでは、画面の下にボタンが出ます。',
       back: 'MSX版について'
     }

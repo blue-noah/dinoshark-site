@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -8,9 +8,13 @@ import handlebars from 'vite-plugin-handlebars';
 import { en } from './data/en.js';
 import { it } from './data/it.js';
 import { ja } from './data/ja.js';
+import { explain } from './data/keys.js';
 import { critters, foods, links, shots, site } from './data/shared.js';
 
 const root = import.meta.dirname;
+const keys = JSON.parse(readFileSync(resolve(root, 'data/keys.json'), 'utf8'));
+/** The version of the game whose keys a page explains. */
+const versions = { home: 'web', 'amiga-play': 'amiga', 'msx-play': 'msx' };
 const names = ['home', 'amiga', 'msx', 'privacy'];
 const files = {
   home: 'index.html',
@@ -104,6 +108,7 @@ const context = (words, name) => ({
     player: player(name.split('-')[0]),
     about: words.paths[name.split('-')[0]]
   }),
+  ...(versions[name] && { keys: explain(keys, versions[name], words.keyboard) }),
   foods: foods.map((food) => ({ ...food, name: words.foods[food.id] })),
   critters: critters.map((id) => ({ id, name: words.critters[id] }))
 });

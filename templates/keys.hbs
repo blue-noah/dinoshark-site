@@ -1,0 +1,5 @@
+<ul class="keys">
+  {{#each keys}}
+  <li>{{#each ways}}{{#unless @first}} {{@root.keyboard.or}} {{/unless}}{{#each this}}<kbd>{{this}}</kbd>{{/each}}{{/each}} <span>{{does}}</span></li>
+  {{/each}}
+</ul>
