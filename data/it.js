@@ -40,6 +40,20 @@ export const it = {
     privacy: 'Che cosa contiamo',
     more: 'Altri giochi calmi su keepcalm.fun'
   },
+  keyboard: {
+    title: 'Con la tastiera',
+    or: 'o',
+    names: { Space: 'Spazio', Enter: 'Invio' },
+    does: {
+      walk: 'si cammina, e nella schermata iniziale si sceglie la difficoltà',
+      jump: 'si salta, e si comincia',
+      open_map: 'si apre la mappa dei mondi',
+      sound: 'suono acceso o spento',
+      open_settings: 'impostazioni',
+      to_title: 'si torna alla schermata iniziale',
+      quit: 'si esce, dopo una domanda'
+    }
+  },
   pages: {
     home: {
       title: 'Dinoshark: un platform per bambini di cinque anni',
@@ -198,12 +212,6 @@ export const it = {
       title: 'Gioca a Dinoshark su Amiga 1200',
       description: 'Il primo livello di Dinoshark in un Amiga 1200 emulato nel browser.',
       heading: 'Dinoshark su Amiga 1200',
-      keys: [
-        { key: '← →', does: 'si cammina, e nella schermata iniziale si sceglie la difficoltà' },
-        { key: 'Spazio', does: 'si salta, e si comincia' },
-        { key: 'M', does: 'suono acceso o spento' },
-        { key: 'S', does: 'impostazioni' }
-      ],
       note: 'Il dischetto qui gira più in fretta di uno vero: la schermata iniziale arriva in una decina di secondi.',
       back: 'Che cos’è la versione Amiga'
     },
@@ -211,11 +219,6 @@ export const it = {
       title: 'Gioca a Dinoshark su MSX',
       description: 'Il primo livello di Dinoshark in un MSX con il V9968 emulato nel browser.',
       heading: 'Dinoshark su MSX',
-      keys: [
-        { key: '← →', does: 'si cammina, e nella schermata iniziale si sceglie la difficoltà' },
-        { key: 'Spazio', does: 'si salta, e si comincia' },
-        { key: 'M', does: 'suono acceso o spento' }
-      ],
       note: 'Sul telefono i pulsanti sono sotto lo schermo.',
       back: 'Che cos’è la versione MSX'
     },

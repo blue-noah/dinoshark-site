@@ -406,15 +406,27 @@
       padding: 1.5rem 1rem;
     }
   }
-  .keys {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.6rem;
+  .words .keys {
+    display: grid;
+    gap: 0.6rem;
     padding: 0;
-    list-style: none;
+    & li {
+      margin: 0;
+      &::marker {
+        content: '';
+      }
+    }
     & kbd {
+      display: inline-block;
+      min-width: 1.9em;
+      margin-inline-end: 0.2em;
+      padding: 0.1em 0.45em;
+      border: 2px solid currentColor;
+      border-bottom-width: 4px;
+      border-radius: 0.4em;
       font: inherit;
       font-weight: 700;
+      text-align: center;
     }
   }
   .plain {

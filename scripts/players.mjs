@@ -97,7 +97,11 @@ const files = Object.fromEntries(
 const work = await mkdtemp(join(tmpdir(), 'players-'));
 try {
   await rm(out, { recursive: true, force: true });
-  await Promise.all([amiga(work, files), msx(work, files)]);
+  await Promise.all([
+    amiga(work, files),
+    msx(work, files),
+    cp(files.keys, join(root, 'data/keys.json'))
+  ]);
 } finally {
   await rm(work, { recursive: true, force: true });
 }

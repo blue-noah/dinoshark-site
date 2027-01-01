@@ -40,6 +40,20 @@ export const en = {
     privacy: 'What we count',
     more: 'More calm games on keepcalm.fun'
   },
+  keyboard: {
+    title: 'On the keyboard',
+    or: 'or',
+    names: {},
+    does: {
+      walk: 'walk, and pick the difficulty on the title screen',
+      jump: 'jump, and start',
+      open_map: 'open the map of the worlds',
+      sound: 'sound on or off',
+      open_settings: 'settings',
+      to_title: 'back to the title screen',
+      quit: 'quit, after asking'
+    }
+  },
   pages: {
     home: {
       title: 'Dinoshark: a platformer for five-year-olds',
@@ -201,12 +215,6 @@ export const en = {
       title: 'Play Dinoshark on the Amiga 1200',
       description: 'The first level of Dinoshark on an Amiga 1200 emulated in your browser.',
       heading: 'Dinoshark on the Amiga 1200',
-      keys: [
-        { key: '← →', does: 'walk, and pick the difficulty on the title screen' },
-        { key: 'Space', does: 'jump, and start' },
-        { key: 'M', does: 'sound on or off' },
-        { key: 'S', does: 'settings' }
-      ],
       note: 'The floppy disk spins faster here than a real one: the title screen takes about ten seconds.',
       back: 'About the Amiga version'
     },
@@ -215,11 +223,6 @@ export const en = {
       description:
         'The first level of Dinoshark on an MSX with the V9968, emulated in your browser.',
       heading: 'Dinoshark on the MSX',
-      keys: [
-        { key: '← →', does: 'walk, and pick the difficulty on the title screen' },
-        { key: 'Space', does: 'jump, and start' },
-        { key: 'M', does: 'sound on or off' }
-      ],
       note: 'On a phone, the buttons are below the screen.',
       back: 'About the MSX version'
     },

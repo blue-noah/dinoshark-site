@@ -15,7 +15,7 @@ pnpm build && pnpm og      # retake the social picture and the touch icon
 
 - `data/en.js`, `data/it.js`: the words. `data/shared.js`: addresses, foods and critters.
 - `templates/`: one file per page, and the parts they share. `css/site.css`: all of the style.
-- `players/`: the emulators of `/amiga/play` and `/msx/play`, downloaded ready and checked. A new disk or cartridge is a new `retro-N` release of the game, and its checksum in `players/players.json`.
+- `players/`: the emulators of `/amiga/play` and `/msx/play`, downloaded ready and checked. A new disk or cartridge is a new `retro-N` release of the game, and its checksum in `players/players.json`. The same release brings `keys.json`, the keys that the pages explain.
 - `js/`: the sounds, computed as the game computes them, and the anonymous count.
 - `worker/`: what answers `/api/stats` and what does not exist.
 - `img/`: drawings and pictures from the game. `img/logo.svg` puts together the letters of its title screen.
