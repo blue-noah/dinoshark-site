@@ -131,9 +131,9 @@ export const en = {
     amiga: {
       title: 'Dinoshark for the Amiga 1200: play it in your browser',
       description:
-        'A new platformer for the Amiga 1200, made for small children. Play the first beach level here for free, on an emulated Amiga in your browser. Nothing to install.',
+        'A new platformer for the Amiga 1200, made for small children. Play ten levels, on the beach and in the wood, here for free, on an emulated Amiga in your browser. Nothing to install.',
       heading: 'Dinoshark on the Amiga 1200',
-      lead: 'The same game, redrawn dot by dot for a computer from 1992. It is still in the works, but you can already play the first level here.',
+      lead: 'The same game, redrawn dot by dot for a computer from 1992. It is still in the works, but you can already play the beach and the wood here.',
       alt: 'The dinoshark jumps over a snail on the Amiga version of the beach.',
       day: {
         title: 'One day at the beach',
@@ -144,14 +144,14 @@ export const en = {
         title: 'What already runs',
         list: [
           'The title screen, with its music.',
-          'The first level of the beach, with food, critters and sounds.',
+          'The beach and the wood, one day each in turn: five levels apiece, with food, critters and sounds.',
           'On a plain Amiga 1200. With a 68030 and 4 MB of Fast RAM the fruit moves too.'
         ]
       },
       missing: {
         title: 'What is missing',
         list: [
-          'The rest of the beach, the wood and the snow.',
+          'The snow.',
           'A disk to download. It will be here when it is ready, with no date promised.'
         ]
       },
@@ -172,9 +172,9 @@ export const en = {
     msx: {
       title: 'Dinoshark for the MSX2+ with V9968: play in your browser',
       description:
-        'A new platformer for the MSX2+ with the V9968 video chip, made for small children. Play the first beach level here for free, on an emulated MSX in your browser.',
+        'A new platformer for the MSX2+ with the V9968 video chip, made for small children. Play ten levels, on the beach and in the wood, here for free, on an emulated MSX in your browser.',
       heading: 'Dinoshark on the MSX',
-      lead: 'The same game on a home computer from the Eighties, with a new video chip: the V9968. It is still in the works, but you can already play the first level here.',
+      lead: 'The same game on a home computer from the Eighties, with a new video chip: the V9968. It is still in the works, but you can already play the beach and the wood here.',
       alt: 'The dinoshark jumps towards a snail, above a crab, on the MSX version of the beach.',
       day: {
         title: 'One day at the beach',
@@ -185,14 +185,15 @@ export const en = {
         title: 'What already runs',
         list: [
           'The title screen, with its music.',
-          'The first level of the beach, with food, critters and sounds.',
+          'The beach and the wood, one day each in turn: five levels apiece, with food, critters and sounds.',
           'On an MSX2+ with the V9968, built in or on a cartridge. It is less smooth than on the Amiga.'
         ]
       },
       missing: {
         title: 'What is missing',
         list: [
-          'The rest of the beach, the wood and the snow.',
+          'The snow.',
+          'Saved games: the days start again when you switch off.',
           'A try on a real V9968: so far it has only run in the emulator.',
           'A ROM to download. It will be here when it is ready, with no date promised.'
         ]
@@ -203,7 +204,7 @@ export const en = {
       made: {
         title: 'How it is made',
         text: [
-          'The program is written in Rust and fits in a 512 KB cartridge.',
+          'The program is written in Rust and fits in a 1 MB cartridge.',
           'Dinoshark, critters and food are V9968 sprites. The colours of the sky are mixed dot by dot, and change from morning to evening.',
           'The V9968 can be inside the computer or on a cartridge.'
         ]
@@ -213,7 +214,7 @@ export const en = {
     },
     'amiga-play': {
       title: 'Play Dinoshark on the Amiga 1200',
-      description: 'The first level of Dinoshark on an Amiga 1200 emulated in your browser.',
+      description: 'The beach and the wood of Dinoshark on an Amiga 1200 emulated in your browser.',
       heading: 'Dinoshark on the Amiga 1200',
       note: 'The floppy disk spins faster here than a real one: the title screen takes about ten seconds.',
       back: 'About the Amiga version'
@@ -221,7 +222,7 @@ export const en = {
     'msx-play': {
       title: 'Play Dinoshark on the MSX',
       description:
-        'The first level of Dinoshark on an MSX with the V9968, emulated in your browser.',
+        'The beach and the wood of Dinoshark on an MSX with the V9968, emulated in your browser.',
       heading: 'Dinoshark on the MSX',
       note: 'On a phone, the buttons are below the screen.',
       back: 'About the MSX version'
